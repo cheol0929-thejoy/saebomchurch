@@ -346,6 +346,53 @@ tbody th{font-weight:600;white-space:nowrap}
 .pop{left:16px;top:var(--pop-top,76px)}
 body:focus,main:focus{outline:0}  /* card close hands focus back to the page start, no ring on the whole page */
 
+/* 2026-12-04 CEO order (중복정리·메뉴개편): 소식·주보 = ads + this week's 주보 on the right (phone: below) + 지난 주보 5 weeks; 지난 설교 archive on 말씀; phone swipe cue */
+.nwj{display:grid;gap:32px;align-items:start}
+@media(min-width:900px){.nwj.has-side{grid-template-columns:minmax(0,1fr) 300px}.nwj-side{position:sticky;top:24px}}
+.nwj-main>.nw-week:first-child h2{margin-top:0}
+.nw-note{color:var(--soft);font-size:.9375rem}
+.nwj-side{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.prose .nwj-side h2{font-size:1.25rem;margin:0 0 .3em}
+.prose .nwj-side h2::before{display:none}
+.nwj-side .nw-meta{margin:0}
+.jb-thumb{display:block;margin:14px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.jb-thumb img{display:block;width:100%;height:auto}
+.jb-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.jb-btns .btn{flex:1 1 auto;justify-content:center}
+.jb-pages,.jb-hint{color:var(--soft);font-size:.875rem;margin:.4em 0 0}
+.prose ul.jb-pg-list{list-style:none;padding:0;margin:.3em 0 0;font-size:.875rem}
+.jb-pg-list li{padding:2px 0}
+.jb-past{margin:48px 0 28px}
+.jb-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.prose ul.jb-list{padding-left:0}
+.jb-list li{display:flex;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.jb-open{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:14px 16px;min-height:44px;color:var(--navy);text-decoration:none}
+.jb-open:hover b{text-decoration:underline}
+.jb-d{color:var(--soft);font-size:.9375rem}
+.jb-k{color:var(--soft);font-size:.875rem;margin-left:auto}
+.jb-dl{display:flex;align-items:center;padding:0 16px;min-height:44px;border-left:1px solid var(--line);font-size:.875rem;color:var(--navy);white-space:nowrap}
+.sm-all{margin-top:28px}
+.swp{display:none}
+@media(max-width:760px){
+.swp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:var(--navy2);color:#D3DEEA;padding:6px 12px;font-size:.875rem;border-top:1px solid rgba(255,255,255,.1)}
+.swp a{color:#fff;text-decoration:none;min-height:40px;display:flex;align-items:center;gap:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.swp-x{justify-content:flex-end}
+.swp-n{text-align:center;line-height:1.2}
+.swp-n b{color:var(--lime);font-weight:600}
+.swp-n small{display:block;font-size:.6875rem;color:#9FB3C8}
+html.swp-go-x main{transform:translateX(-24px);opacity:.5;transition:transform .15s,opacity .15s}
+html.swp-go-p main{transform:translateX(24px);opacity:.5;transition:transform .15s,opacity .15s}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){html.swp-go-x main,html.swp-go-p main{transform:none;transition:none}}
+/* 11 menu items since 교육부서(다음세대) (2026-12-04): same look, a little less padding so the desktop menu stays on one row (1041px and up, checked) */
+.nav-d ul{gap:0}.nav-d a{padding:10px 7px;white-space:nowrap}.brand{white-space:nowrap}
+/* 홈 예배 시간 = one line + 자세히 (R1, CEO order 2026-12-04 item 1): same band colour as the former 4-tile strip */
+.tline{padding:16px 24px 4px}  /* block, not flex: a flex row re-laid out on the web-font swap (page layout shift 0.19 in popup_test; block = LIVE level) */
+.tline p{margin:0}
+.tl-line{color:#D3DEEA}.tl-line b{color:#fff;font-weight:600}
+.tl-more a{color:var(--lime);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.tl-more a:hover{text-decoration:underline}
+
 /* 소식/주보 page (2026-11-28): print 주보 page images + PDF */
 .jb-issue{margin:0 0 2.4em}
 .jb-issue .btns{margin:0 0 20px}
