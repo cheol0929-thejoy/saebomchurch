@@ -368,6 +368,8 @@ a:hover .goto::before,a:focus-visible .goto::before{width:20px}
 .pops{position:fixed;z-index:30;left:16px;top:var(--pop-top,76px);display:flex;gap:12px;align-items:flex-start}
 .pops .pop{position:relative;left:auto;top:auto;width:clamp(200px,56vw,280px)}
 .pops .pop-a img{aspect-ratio:4/5}
+.pops .pop-x{top:auto;bottom:0}  /* close button sits in the white bottom bar so it never covers the poster's text */
+.pops .pop-today{min-height:44px;padding-left:44px;padding-right:44px}
 @media(max-width:699px){.pops .pop:not([hidden]) ~ .pop{display:none}}
 @media(min-width:700px){.pops{left:auto;right:16px}.pops .pop{width:clamp(200px,20vw,260px)}}
 body:focus,main:focus{outline:0}  /* card close hands focus back to the page start, no ring on the whole page */
