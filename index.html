@@ -33,7 +33,7 @@
 <meta name="apple-mobile-web-app-title" content="새봄교회">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=ba01b4301d">
-<link rel="stylesheet" href="assets/theme.css?v=626c1414c1">
+<link rel="stylesheet" href="assets/theme.css?v=147f0094a4">
 <script src="assets/pwa.js?v=be2999a102" defer></script>
 <script src="assets/swipe.js?v=8264ee4b2d" defer></script>
 </head>
@@ -47,8 +47,9 @@
 <nav class="swp" aria-label="메뉴 순서로 넘기기" data-swipe data-prev="" data-next="greeting.html"><span class="swp-p"></span><span class="swp-n"><b>1</b> / 11<small>옆으로 밀어 넘기기</small></span><a class="swp-x" href="greeting.html" rel="next">인사말 <span class="goto" aria-hidden="true"></span></a></nav>
 <main id="main" class="home">
 <!--fullbleed-->
+<!-- OFF 2026-12-22 (owner order "가정새벽교회 팝업내려라"): data-until set to 2026-12-21 so the card never opens. To restore, set it to a future date. -->
 <!-- poster image dropped from 12-06: its time line is out of date and no editable source exists (CEO ruling 2026-12-05); text-only card, same link/close/「오늘 하루」 -->
-<div class="pop" id="pop" data-until="2026-12-31" role="dialog" aria-label="12월 6일(주일)부터 새벽예배의 틀이 바뀝니다 - 현장예배에서 가정새벽교회로. 가정새벽교회 · 아침 6시(월~토) · 각자의 처소에서" style="width:clamp(200px,52vw,300px)" hidden>
+<div class="pop" id="pop" data-until="2026-12-21" role="dialog" aria-label="12월 6일(주일)부터 새벽예배의 틀이 바뀝니다 - 현장예배에서 가정새벽교회로. 가정새벽교회 · 아침 6시(월~토) · 각자의 처소에서" style="width:clamp(200px,52vw,300px)" hidden>
 <button type="button" class="pop-x" data-pop-close aria-label="닫기"><span aria-hidden="true">✕</span></button>
 <a class="pop-a" href="https://cheol0929-thejoy.github.io/saebom/app/" target="_blank" rel="noopener" style="line-height:1.45;padding:14px 14px 12px;background:var(--navy);color:#fff;text-decoration:none;font-family:var(--sans)"><span style="display:block;padding-right:28px;font-weight:700;font-size:1rem;line-height:1.35">12월 6일(주일)부터<br>새벽예배의 틀이 바뀝니다</span><span style="display:block;margin-top:8px;font-size:.875rem">현장예배에서 가정새벽교회로</span><span style="display:block;margin-top:4px;font-size:.875rem;color:var(--lime);font-weight:600">가정새벽교회 · 아침 6시(월~토) · 각자의 처소에서</span><span class="vh">(새 창)</span></a>
 <button type="button" class="pop-today" data-pop-today>오늘 하루 보지 않기</button>
