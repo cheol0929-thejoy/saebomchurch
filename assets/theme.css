@@ -364,6 +364,12 @@ a:hover .goto::before,a:focus-visible .goto::before{width:20px}
 /* POSITION (owner-literal, CEO refinement 2026-11-26): top-left, 12px under the header (popup.js sets --pop-top = header bottom + 12px), never over the header/nav.
    It may cover part of the hero eyebrow/heading while open (dismissible). No hero layout change: the card is only known to show after first paint (date + 「오늘 하루」 check in popup.js), so moving the hero text would be a layout shift. */
 .pop{left:16px;top:var(--pop-top,76px)}
+/* 2026-12-22 two-poster slot: one positioned box; phone = one card at a time (the next appears when the first is closed), wide = side by side at the empty right side. */
+.pops{position:fixed;z-index:30;left:16px;top:var(--pop-top,76px);display:flex;gap:12px;align-items:flex-start}
+.pops .pop{position:relative;left:auto;top:auto;width:clamp(200px,56vw,280px)}
+.pops .pop-a img{aspect-ratio:4/5}
+@media(max-width:699px){.pops .pop:not([hidden]) ~ .pop{display:none}}
+@media(min-width:700px){.pops{left:auto;right:16px}.pops .pop{width:clamp(200px,20vw,260px)}}
 body:focus,main:focus{outline:0}  /* card close hands focus back to the page start, no ring on the whole page */
 
 /* 2026-12-04 CEO order (중복정리·메뉴개편): 소식·주보 = ads + this week's 주보 on the right (phone: below) + 지난 주보 5 weeks; 지난 설교 archive on 말씀; phone swipe cue */
