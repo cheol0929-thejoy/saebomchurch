@@ -32,7 +32,11 @@
 .v2 .who{display:flex;align-items:center;gap:16px}
 .v2 .who img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
 @media(min-width:900px){.v2 .band{padding:88px 0}.v2 .col{max-width:1120px;display:grid;grid-template-columns:280px minmax(0,720px);column-gap:64px;align-items:start}.v2 .two{grid-template-columns:1fr 1fr;align-items:start;gap:48px}.v2 .who{border-top:0;padding-top:0}}
-@media(max-width:899px){.v2 .hero::after{display:none}.v2 .hero .hero-bg{position:static;display:block;height:240px}.v2 .hero .hero-bg img{position:static;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.v2 .hero .hero-in{padding-top:32px}.v2 .hero{min-height:0}}
+/* one first screen for phone, iPad and desktop (owner 2027-01-01): same meadow, words standing in it; navy from the left and below, light upper right.
+   The veil behind the words is set by their own lines (full 5px above the first word), not by the width. The words start 145px under the strip, as on the iPad (master and CEO 2027-01-01); one tap closes the popup card */
+@media(max-width:899px){.v2 .hero{min-height:0}.v2 .hero .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}.v2 .hero::after{background:linear-gradient(90deg,rgba(11,31,58,.90) 0%,rgba(11,31,58,.74) 38%,rgba(11,31,58,.42) 68%,rgba(11,31,58,.12) 100%),linear-gradient(180deg,rgba(11,31,58,.04) 0,rgba(11,31,58,.34) 75px,rgba(11,31,58,.68) 140px,rgba(11,31,58,.62) 55%,rgba(11,31,58,.80) 100%)}.v2 .hero .hero-in{padding-top:145px;padding-bottom:72px}}
+/* phone held sideways: little height, so the words come up */
+@media(max-width:899px) and (max-height:500px){.v2 .hero::after{background:linear-gradient(90deg,rgba(11,31,58,.90) 0%,rgba(11,31,58,.74) 38%,rgba(11,31,58,.42) 68%,rgba(11,31,58,.12) 100%),linear-gradient(180deg,rgba(11,31,58,.04) 0,rgba(11,31,58,.34) 75px,rgba(11,31,58,.68) 135px,rgba(11,31,58,.62) 55%,rgba(11,31,58,.80) 100%)}.v2 .hero .hero-in{padding-top:140px}}
 .v2 [hidden]{display:none!important}
 .v2 .plan{margin-top:40px}
 .v2 .band a.who{display:flex;align-items:center;gap:24px}
@@ -48,3 +52,8 @@
 .v2 .player.wide iframe{width:100%;max-width:640px;aspect-ratio:16/9;height:auto}
 .v2 .player.tall iframe{width:min(300px,100%,calc((100vh - 120px)*9/16));aspect-ratio:9/16;height:auto}
 .v2 .player p{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;margin:4px 0 0}
+/* tablets upright: the wide layout itself, so that turning an iPad changes nothing but the size. Below 900 the veil is a little deeper
+   where the motto ends (contrast >= 7); from 700 up (where the popup card moves to the right) the motto is sized to stay left of it and equals the wide size at 899 */
+@media(min-width:700px) and (max-width:899px) and (min-height:501px){.v2 .hero .hero-bg img{object-position:50% 35%}.v2 .hero::after{background:radial-gradient(62% 46% at 66% 40%,rgba(11,31,58,.70) 0%,rgba(11,31,58,.62) 45%,rgba(11,31,58,.34) 72%,rgba(11,31,58,0) 100%),linear-gradient(90deg,rgba(11,31,58,.97) 0%,rgba(11,31,58,.95) 30%,rgba(11,31,58,.90) 48%,rgba(11,31,58,.74) 60%,rgba(11,31,58,.48) 74%,rgba(11,31,58,.26) 88%,rgba(11,31,58,.14) 100%),linear-gradient(0deg,rgba(11,31,58,.55) 0%,rgba(11,31,58,0) 45%)}.v2 .hero .hero-in{padding-top:120px;padding-bottom:112px}.v2 .hero .display{font-size:min(7vw,calc((100vw - 250px)/10.1))}}
+/* hero words on the same left edge as the bands under it (master 2027-01-01): the same 720px column */
+@media(min-width:600px) and (max-width:899px){.v2 .hero .hero-in{max-width:720px}}

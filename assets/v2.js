@@ -18,7 +18,7 @@
   function clear(){var a=q("audio");if(a)a.remove();btn.hidden=true;q(".when").textContent=plain.when;q(".t b").textContent=plain.t;q(".r").textContent="";shown=null;appYt=null;films();}
   function load(){
     var open=kst(Date.now()-5*36e5).toISOString().slice(0,10),a=q("audio");
-    if(shown===open||busy||Date.now()-asked<55e3||(a&&!a.paused))return;  /* up to date, looking, looked under a minute ago, or listening */
+    if(shown===open||busy||Date.now()-asked<55e3||(a&&!a.paused)||(player&&opener===box.querySelector(".watch")))return;  /* up to date, looking, looked under a minute ago, or listening */
     busy=true;asked=Date.now();                                       /* while the shown day is not today: look again every minute and on return */
     json(APP+"index.json").then(function(ix){
       var iso=ix.days.map(function(d){return d.iso;}).filter(function(d){return d<=open;}).sort().pop();
@@ -41,20 +41,25 @@
   /* films inside the page. data/today.json: ids with public times (KST). Nothing of YouTube is asked before a press. */
   var list=null,player=null,opener=null;
   function past(a){return (a||[]).filter(function(e){return Date.parse(e.from)<=Date.now();}).sort(function(a,b){return Date.parse(a.from)-Date.parse(b.from);}).pop();}
+  function playing(el){return !!player&&opener===el;}   /* a line with its film open keeps title and word */
   function films(){
     /* devotion film: today's word only; our list first, else the id the app's day data carries (e.yt) */
     var w=q(".watch"),today=shown&&shown===kst(Date.now()-5*36e5).toISOString().slice(0,10),d=today&&list&&past((list.devotion||[]).filter(function(e){return e.from.slice(0,10)===shown;}));
-    if(today&&!d&&appYt)d={id:appYt};
-    w.hidden=!d;if(d)w.setAttribute("data-id",d.id);
+    /* e.yt only from 05:55 Korea time of its day (the film is public then) */
+    if(today&&!d&&appYt&&Date.now()>=Date.parse(shown+"T05:55:00+09:00"))d={id:appYt};
+    if(!playing(w)){w.hidden=!d;if(d)w.setAttribute("data-id",d.id);}
     ["raised","question"].forEach(function(k){
       var row=q('[data-series="'+k+'"] .one'),e=list&&past(list[k]);
+      if(playing(row.querySelector("button")))return;
       row.hidden=!e;if(!e)return;
       row.querySelector(".ft").textContent=e.title;row.querySelector("button").setAttribute("data-id",e.id);
     });
   }
   function closePlayer(back){
-    if(!player)return;player.remove();player=null;
-    if(back&&opener)opener.focus();
+    if(!player)return;var o=opener;player.remove();player=null;films();
+    asked=0;load();                                    /* a day that waited behind an open film comes now */
+    if(!back||!o)return;
+    if(o.offsetParent)o.focus();else{var h=q("h2");h.tabIndex=-1;h.focus();}   /* never to a hidden button */
   }
   function open(button,wide){
     var id=button.getAttribute("data-id");if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
@@ -74,7 +79,8 @@
   Array.prototype.forEach.call(box.querySelectorAll("[data-series] button"),function(b){b.addEventListener("click",function(){open(b,false);});});
   box.addEventListener("keydown",function(e){if(e.key==="Escape")closePlayer(true);});
   box.addEventListener("play",function(e){if(e.target.tagName==="AUDIO")closePlayer();},true);
-  function getList(){json("data/today.json").then(function(d){list=d;films();}).catch(function(){});}
-  getList();setInterval(films,3e4);document.addEventListener("visibilitychange",function(){if(!document.hidden)getList();});
+  var listAsked=0;
+  function getList(){listAsked=Date.now();json("data/today.json").then(function(d){list=d;films();}).catch(function(){});}
+  getList();setInterval(function(){if(!list&&Date.now()-listAsked>=55e3)getList();films();},3e4);document.addEventListener("visibilitychange",function(){if(!document.hidden)getList();});
   load();setInterval(load,6e4);document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});
 })();
